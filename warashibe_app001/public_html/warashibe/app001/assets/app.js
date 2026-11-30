@@ -110,7 +110,9 @@ function renderStep() {
 function markMissing(ids) {
     for (const id of ids) element('field-' + id).dataset.incomplete = 'true';
     updateQuestions();
-    element('field-' + ids[0]).querySelector('input').focus();
+    const firstField = element('field-' + ids[0]);
+    firstField.querySelector('input').focus({preventScroll: true});
+    firstField.scrollIntoView({block: 'start'});
 }
 
 function setBusy(value) {
@@ -123,12 +125,19 @@ async function submit(event) {
     event.preventDefault();
     if (busy) return;
     element('request-error').textContent = '';
-    const missing = activeQuestions().filter(question => !answers[question.id]);
+    const isFinalStep = step === groupIds.length - 1;
+    const candidates = isFinalStep ? questions.filter(applicable) : activeQuestions();
+    const missing = candidates.filter(question => !answers[question.id]);
     if (missing.length) {
-        markMissing(missing.map(question => question.id));
+        const firstGroup = groupIds.indexOf(missing[0].group);
+        if (step !== firstGroup) {
+            step = firstGroup;
+            renderStep();
+        }
+        markMissing(missing.filter(question => question.group === groupIds[step]).map(question => question.id));
         return;
     }
-    if (step < groupIds.length - 1) {
+    if (!isFinalStep) {
         step++;
         renderStep();
         return;

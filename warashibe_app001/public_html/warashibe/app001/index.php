@@ -43,14 +43,19 @@ try {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>待遇診断｜転職わらしべ長者</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=<?= hash_file('sha256', __DIR__ . '/assets/style.css') ?>">
   <script src="assets/app.js" defer></script>
 </head>
 <body>
 <main id="app" data-questionnaire="<?= $data ?>">
-  <header class="site-header"><p>転職わらしべ長者</p></header>
+  <header class="site-header">
+    <img class="site-character" src="assets/warashibe-character.jpg" alt="" width="64" height="64">
+    <p>転職わらしべ長者</p>
+    <a class="site-note" href="https://note.com/ten_warashibe" target="_blank" rel="noopener noreferrer">note</a>
+  </header>
   <section id="intro" class="panel" aria-labelledby="intro-title">
     <h1 id="intro-title" tabindex="-1">転職先の待遇診断</h1>
+    <img class="intro-visual" src="assets/warashibe-guide.png" alt="内定前に確認すべき待遇を6分野・51項目でチェック" width="1672" height="941">
     <p class="lead">年収だけで転職先を選んでいませんか？</p>
     <p>内定を承諾する前に、転職先1社の待遇について確認できたことと、追加で聞いておきたいことを整理できます。</p>
     <ul>
